@@ -44,15 +44,15 @@ Designed as both a portfolio piece and a practical tool for managing a job searc
 ---
 
 ## Phase 3 — Frontend Shell (React)
-- [ ] Set up React Router with the following pages:
+- [x] Set up React Router with the following pages:
   - `/` — Dashboard
   - `/kanban` — Kanban Board
   - `/applications` — Table/List View
   - `/applications/new` — Add New Application
   - `/applications/:id` — Application Detail/Edit
-- [ ] Set up Redux store with `applicationsSlice`
-- [ ] Set up Axios instance with base URL from `.env`
-- [ ] Build reusable components:
+- [x] Set up Redux store with `applicationsSlice`
+- [x] Set up Axios instance with base URL from `.env`
+- [x] Build reusable components:
   - `Navbar`
   - `ApplicationCard`
   - `StatusBadge`
