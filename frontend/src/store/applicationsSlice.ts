@@ -24,8 +24,9 @@ const initialState: ApplicationsState = {
 export const fetchApplications = createAsyncThunk(
   "applications/fetchAll",
   async (params?: ApplicationListParams) => {
-    const company = params.company;
-    const status = params.status;
+    const status = params?.status ? params.status : null;
+    const company = params?.company ? params.company : null;
+
 
     return await api.getApplications(status, company);
   },
