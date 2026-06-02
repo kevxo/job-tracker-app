@@ -61,10 +61,10 @@ Designed as both a portfolio piece and a practical tool for managing a job searc
 ---
 
 ## Phase 4 — Connect Frontend to Backend
-- [ ] Wire up Redux thunks/actions to FastAPI endpoints
-- [ ] Implement create, read, update, delete from the UI
-- [ ] Handle loading states and error messages
-- [ ] Add form validation on `ApplicationForm`
+- [x] Wire up Redux thunks/actions to FastAPI endpoints
+- [x] Implement create, read, update, delete from the UI
+- [x] Handle loading states and error messages
+- [x] Add form validation on `ApplicationForm`
 ---
 
 ## Phase 5 — Kanban Board

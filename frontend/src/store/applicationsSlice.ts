@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import api from "../api/axios";
+import * as api from "../api/applications";
 import type {
   Application,
   ApplicationCreate,
@@ -24,39 +24,39 @@ const initialState: ApplicationsState = {
 export const fetchApplications = createAsyncThunk(
   "applications/fetchAll",
   async (params?: ApplicationListParams) => {
-    const response = await api.get<Application[]>("/applications/", { params });
-    return response.data;
+    const status = params?.status ? params.status : null;
+    const company = params?.company ? params.company : null;
+
+
+    return await api.getApplications(status, company);
   },
 );
 
 export const fetchApplicationById = createAsyncThunk(
   "applications/fetchById",
   async (id: number) => {
-    const response = await api.get<Application>(`/applications/${id}`);
-    return response.data;
+    return await api.getApplication(id);
   },
 );
 
 export const createApplication = createAsyncThunk(
   "applications/create",
   async (data: ApplicationCreate) => {
-    const response = await api.post<Application>("/applications/", data);
-    return response.data;
+    return await api.createApplication(data);
   },
 );
 
 export const updateApplication = createAsyncThunk(
   "applications/update",
   async ({ id, data }: { id: number; data: ApplicationUpdate }) => {
-    const response = await api.put<Application>(`/applications/${id}`, data);
-    return response.data;
+    return await api.updateApplication(id, data);
   },
 );
 
 export const deleteApplication = createAsyncThunk(
   "applications/delete",
   async (id: number) => {
-    await api.delete(`/applications/${id}`);
+    await api.deleteApplication(id);
     return id;
   },
 );
