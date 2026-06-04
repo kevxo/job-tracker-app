@@ -10,13 +10,27 @@ import {
 } from "../types/application";
 
 export default function ApplicationsList() {
+  type SortField = "company" | "role" | "status" | "date_applied";
+  type SortDirection = "asc" | "desc"
+
   const dispatch = useAppDispatch();
   const { items, loading } = useAppSelector((s) => s.applications);
   const [statusFilter, setStatusFilter] = useState<string>("");
   const [search, setSearch] = useState("");
+  const [sortField, setSortField] = useState<SortField>("date_applied");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
+
+  function handleSort(field: SortField) {
+    if (field === sortField) {
+      setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
+    } else {
+      setSortField(field);
+      setSortDirection("asc");
+    }
+  }
 
   useEffect(() => {
-    dispatch(fetchApplications());
+    dispatch(fetchApplications(undefined));
   }, [dispatch]);
 
   const filtered = items.filter((app) => {
@@ -32,8 +46,20 @@ export default function ApplicationsList() {
   });
 
   const sorted = [...filtered].sort(
-    (a, b) =>
-      new Date(b.date_applied).getTime() - new Date(a.date_applied).getTime(),
+    (a, b) => {
+      let aVal = a[sortField] ?? "";
+      let bVal = b[sortField] ?? "";
+
+      if (sortField === "date_applied") {
+        aVal = new Date(a.date_applied).getTime().toString();
+        bVal = new Date(b.date_applied).getTime().toString();
+      }
+
+      if (aVal < bVal) return sortDirection === "asc" ? -1 : 1;
+      if (aVal > bVal) return sortDirection === "asc" ? 1 : -1;
+
+      return 0;
+    }
   );
 
   return (
@@ -92,18 +118,29 @@ export default function ApplicationsList() {
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Company
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Role
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Status
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
-                  Date Applied
-                </th>
+                {(
+                  [
+                    { label: "Company", field: "company" },
+                    { label: "Role", field: "role" },
+                    { label: "Status", field: "status" },
+                    { label: "Date Applied", field: "date_applied" },
+                  ] as { label: string; field: SortField }[]
+                ).map(({ label, field }) => (
+                  <th
+                    key={field}
+                    onClick={() => handleSort(field)}
+                    className="cursor-pointer select-none px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 hover:text-gray-900"
+                  >
+                    <span className="flex items-center gap-1">
+                      {label}
+                      {sortField === field ? (
+                        <span>{sortDirection === "asc" ? "↑" : "↓"}</span>
+                      ) : (
+                        <span className="text-gray-300">↕</span>
+                      )}
+                    </span>
+                  </th>
+                ))}
                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">
                   Salary Range
                 </th>
