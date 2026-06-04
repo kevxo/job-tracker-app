@@ -68,11 +68,11 @@ Designed as both a portfolio piece and a practical tool for managing a job searc
 ---
 
 ## Phase 5 — Kanban Board
-- [ ] Install `@dnd-kit/core` and `@dnd-kit/sortable`
-- [ ] Build 5 columns: Applied, Phone Screen, Interview, Offer, Rejected
-- [ ] Render `ApplicationCard` components in each column
-- [ ] Implement drag-and-drop to update status
-- [ ] Persist status changes to the backend on drop
+- [x] Install `@dnd-kit/core` and `@dnd-kit/sortable`
+- [x] Build 5 columns: Applied, Phone Screen, Interview, Offer, Rejected
+- [x] Render `ApplicationCard` components in each column
+- [x] Implement drag-and-drop to update status
+- [x] Persist status changes to the backend on drop
 ---
 
 ## Phase 6 — Table / List View
