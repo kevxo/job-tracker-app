@@ -76,10 +76,10 @@ Designed as both a portfolio piece and a practical tool for managing a job searc
 ---
 
 ## Phase 6 — Table / List View
-- [ ] Build sortable table (by date, company, status)
-- [ ] Add filter bar (by status, date range)
-- [ ] Add search by company or role name
-- [ ] Add pagination or infinite scroll
+- [x] Build sortable table (by date, company, status)
+- [x] Add filter bar (by status, date range)
+- [x] Add search by company or role name
+- [x] Add pagination or infinite scroll
 ---
 
 ## Phase 7 — Dashboard & Stats
