@@ -83,13 +83,13 @@ Designed as both a portfolio piece and a practical tool for managing a job searc
 ---
 
 ## Phase 7 — Dashboard & Stats
-- [ ] Install `Recharts`
-- [ ] Build stat cards:
+- [x] Install `Recharts`
+- [x] Build stat cards:
   - Total applications
   - Response rate (%)
   - Interview conversion rate (%)
   - Offers received
-- [ ] Build charts:
+- [x] Build charts:
   - Applications over time (line chart)
   - Applications by status (pie/donut chart)
-- [ ] Show most recent activity feed
+- [x] Show most recent activity feed

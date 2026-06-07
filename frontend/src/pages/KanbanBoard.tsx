@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { DndContext, type DragEndEvent, closestCenter } from "@dnd-kit/core";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { fetchApplications, updateApplication} from "../store/applicationsSlice";
+import {
+  fetchApplications,
+  updateApplication,
+} from "../store/applicationsSlice";
 import KanbanColumn from "../components/KanbanColumn";
 import {
   APPLICATION_STATUSES,
@@ -41,14 +44,14 @@ export default function KanbanBoard() {
 
     const application = items.find((app) => app.id === applicationId);
 
-    if (!application || application.status === newStatus ) return;
+    if (!application || application.status === newStatus) return;
 
     dispatch(
       updateApplication({
         id: applicationId,
-        data: { ...application, status: newStatus},
-      })
-    )
+        data: { ...application, status: newStatus },
+      }),
+    );
   }
 
   if (loading && items.length === 0) {
@@ -61,7 +64,7 @@ export default function KanbanBoard() {
 
   return (
     <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-     <div className="space-y-6">
+      <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Kanban Board</h1>
           <p className="mt-1 text-sm text-gray-600">

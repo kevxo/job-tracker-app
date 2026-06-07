@@ -1,3 +1,26 @@
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
+import { Line, Pie } from "react-chartjs-2";
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  ArcElement,
+  Title,
+  Tooltip,
+  Legend,
+);
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
@@ -14,7 +37,7 @@ export default function Dashboard() {
   const { items, loading } = useAppSelector((s) => s.applications);
 
   useEffect(() => {
-    dispatch(fetchApplications());
+    dispatch(fetchApplications(undefined));
   }, [dispatch]);
 
   const statusCounts = APPLICATION_STATUSES.reduce(
@@ -32,6 +55,53 @@ export default function Dashboard() {
     )
     .slice(0, 5);
 
+  const totalApplications = items.length;
+
+  const responseRate =
+    totalApplications === 0
+      ? 0
+      : Math.round(
+          (items.filter((app) => app.status !== "applied").length /
+            totalApplications) *
+            100,
+        );
+
+  const interviewRate =
+    totalApplications === 0
+      ? 0
+      : Math.round(
+          (items.filter(
+            (app) => app.status === "interview" || app.status === "offer",
+          ).length /
+            totalApplications) *
+            100,
+        );
+
+  const offersCount = items.filter((app) => app.status === "offer").length;
+
+  const applicationsByMonth = items.reduce(
+    (acc, app) => {
+      const month = new Date(app.date_applied).toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+      });
+      acc[month] = (acc[month] || 0) + 1;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  const lineChartData = Object.entries(applicationsByMonth)
+    .map(([month, count]) => ({ month, count }))
+    .sort((a, b) => new Date(a.month).getTime() - new Date(b.month).getTime());
+
+  const pieChartData = APPLICATION_STATUSES.filter(
+    (status) => statusCounts[status] > 0,
+  ).map((status) => ({
+    name: STATUS_LABELS[status],
+    value: statusCounts[status],
+  }));
+
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
@@ -47,6 +117,46 @@ export default function Dashboard() {
         >
           + New Application
         </Link>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {[
+          {
+            label: "Total Applications",
+            value: totalApplications,
+            suffix: "",
+            color: "text-gray-900",
+          },
+          {
+            label: "Response Rate",
+            value: responseRate,
+            suffix: "%",
+            color: "text-blue-600",
+          },
+          {
+            label: "Interview Rate",
+            value: interviewRate,
+            suffix: "%",
+            color: "text-purple-600",
+          },
+          {
+            label: "Offers Received",
+            value: offersCount,
+            suffix: "",
+            color: "text-green-600",
+          },
+        ].map(({ label, value, suffix, color }) => (
+          <div
+            key={label}
+            className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm"
+          >
+            <p className="text-sm font-medium text-gray-500">{label}</p>
+            <p className={`mt-2 text-3xl font-bold ${color}`}>
+              {value}
+              {suffix}
+            </p>
+          </div>
+        ))}
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -125,6 +235,105 @@ export default function Dashboard() {
           </div>
         )}
       </div>
+      {items.length > 0 && (
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Line Chart */}
+          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+              Applications Over Time
+            </h2>
+            {lineChartData.length < 2 ? (
+              <p className="py-8 text-center text-sm text-gray-400">
+                Add more applications to see the trend
+              </p>
+            ) : (
+              <Line
+                data={{
+                  labels: lineChartData.map((d) => d.month),
+                  datasets: [
+                    {
+                      label: "Applications",
+                      data: lineChartData.map((d) => d.count),
+                      borderColor: "#4f46e5",
+                      backgroundColor: "rgba(79, 70, 229, 0.1)",
+                      borderWidth: 2,
+                      pointBackgroundColor: "#4f46e5",
+                      pointRadius: 4,
+                      tension: 0.3,
+                      fill: true,
+                    },
+                  ],
+                }}
+                options={{
+                  responsive: true,
+                  plugins: {
+                    legend: { display: false },
+                  },
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      ticks: { stepSize: 1 },
+                      grid: { color: "#f0f0f0" },
+                    },
+                    x: {
+                      grid: { display: false },
+                    },
+                  },
+                }}
+              />
+            )}
+          </div>
+
+          {/* Pie Chart */}
+          <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+              Applications by Status
+            </h2>
+            {pieChartData.length === 0 ? (
+              <p className="py-8 text-center text-sm text-gray-400">
+                No data to display
+              </p>
+            ) : (
+              <div className="flex items-center justify-center">
+                <div style={{ width: "280px", height: "280px" }}>
+                  <Pie
+                    data={{
+                      labels: pieChartData.map((d) => d.name),
+                      datasets: [
+                        {
+                          data: pieChartData.map((d) => d.value),
+                          backgroundColor: [
+                            "#4f46e5",
+                            "#eab308",
+                            "#a855f7",
+                            "#22c55e",
+                            "#ef4444",
+                          ],
+                          borderWidth: 2,
+                          borderColor: "#ffffff",
+                        },
+                      ],
+                    }}
+                    options={{
+                      responsive: true,
+                      plugins: {
+                        legend: {
+                          position: "bottom",
+                          labels: {
+                            font: { size: 12 },
+                            color: "#6b7280",
+                            padding: 16,
+                          },
+                        },
+                      },
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
