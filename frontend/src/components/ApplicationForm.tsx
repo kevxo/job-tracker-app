@@ -208,7 +208,9 @@ export default function ApplicationForm({
           <input
             type="text"
             value={form.contact_name ?? ""}
-            onChange={(e) => updateField("contact_name", e.target.value || null)}
+            onChange={(e) =>
+              updateField("contact_name", e.target.value || null)
+            }
             className={inputClass}
             placeholder="e.g. Jane Doe"
           />

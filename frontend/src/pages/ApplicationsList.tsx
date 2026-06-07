@@ -11,7 +11,7 @@ import {
 
 export default function ApplicationsList() {
   type SortField = "company" | "role" | "status" | "date_applied";
-  type SortDirection = "asc" | "desc"
+  type SortDirection = "asc" | "desc";
 
   const dispatch = useAppDispatch();
   const { items, loading } = useAppSelector((s) => s.applications);
@@ -57,27 +57,25 @@ export default function ApplicationsList() {
     return true;
   });
 
-  const sorted = [...filtered].sort(
-    (a, b) => {
-      let aVal = a[sortField] ?? "";
-      let bVal = b[sortField] ?? "";
+  const sorted = [...filtered].sort((a, b) => {
+    let aVal = a[sortField] ?? "";
+    let bVal = b[sortField] ?? "";
 
-      if (sortField === "date_applied") {
-        aVal = new Date(a.date_applied).getTime().toString();
-        bVal = new Date(b.date_applied).getTime().toString();
-      }
-
-      if (aVal < bVal) return sortDirection === "asc" ? -1 : 1;
-      if (aVal > bVal) return sortDirection === "asc" ? 1 : -1;
-
-      return 0;
+    if (sortField === "date_applied") {
+      aVal = new Date(a.date_applied).getTime().toString();
+      bVal = new Date(b.date_applied).getTime().toString();
     }
-  );
+
+    if (aVal < bVal) return sortDirection === "asc" ? -1 : 1;
+    if (aVal > bVal) return sortDirection === "asc" ? 1 : -1;
+
+    return 0;
+  });
 
   const totalPages = Math.ceil(sorted.length / ITEMS_PER_PAGE);
   const paginated = sorted.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
+    currentPage * ITEMS_PER_PAGE,
   );
 
   return (
@@ -199,53 +197,53 @@ export default function ApplicationsList() {
           </table>
         )}
       </div>
-        {totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-gray-200 bg-white px-6 py-3">
-            <p className="text-sm text-gray-500">
-              Showing{" "}
-              <span className="font-medium">
-                {(currentPage - 1) * ITEMS_PER_PAGE + 1}
-              </span>{" "}
-              to{" "}
-              <span className="font-medium">
-                {Math.min(currentPage * ITEMS_PER_PAGE, sorted.length)}
-              </span>{" "}
-              of <span className="font-medium">{sorted.length}</span> results
-            </p>
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between border-t border-gray-200 bg-white px-6 py-3">
+          <p className="text-sm text-gray-500">
+            Showing{" "}
+            <span className="font-medium">
+              {(currentPage - 1) * ITEMS_PER_PAGE + 1}
+            </span>{" "}
+            to{" "}
+            <span className="font-medium">
+              {Math.min(currentPage * ITEMS_PER_PAGE, sorted.length)}
+            </span>{" "}
+            of <span className="font-medium">{sorted.length}</span> results
+          </p>
 
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setCurrentPage((prev) => prev - 1)}
+              disabled={currentPage === 1}
+              className="rounded-md border border-gray-300 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Previous
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
               <button
-                onClick={() => setCurrentPage((prev) => prev - 1)}
-                disabled={currentPage === 1}
-                className="rounded-md border border-gray-300 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`rounded-md px-3 py-1 text-sm font-medium ${
+                  page === currentPage
+                    ? "bg-indigo-600 text-white"
+                    : "border border-gray-300 text-gray-700 hover:bg-gray-50"
+                }`}
               >
-                Previous
+                {page}
               </button>
+            ))}
 
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                <button
-                  key={page}
-                  onClick={() => setCurrentPage(page)}
-                  className={`rounded-md px-3 py-1 text-sm font-medium ${
-                    page === currentPage
-                      ? "bg-indigo-600 text-white"
-                      : "border border-gray-300 text-gray-700 hover:bg-gray-50"
-                  }`}
-                >
-                  {page}
-                </button>
-              ))}
-
-              <button
-                onClick={() => setCurrentPage((prev) => prev + 1)}
-                disabled={currentPage === totalPages}
-                className="rounded-md border border-gray-300 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Next
-              </button>
-            </div>
+            <button
+              onClick={() => setCurrentPage((prev) => prev + 1)}
+              disabled={currentPage === totalPages}
+              className="rounded-md border border-gray-300 px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Next
+            </button>
           </div>
-        )}
+        </div>
+      )}
     </div>
   );
 }

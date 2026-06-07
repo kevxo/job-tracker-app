@@ -27,7 +27,6 @@ export const fetchApplications = createAsyncThunk(
     const status = params?.status ? params.status : null;
     const company = params?.company ? params.company : null;
 
-
     return await api.getApplications(status, company);
   },
 );

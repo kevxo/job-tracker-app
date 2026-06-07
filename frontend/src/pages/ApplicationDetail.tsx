@@ -31,9 +31,7 @@ export default function ApplicationDetail() {
 
   async function handleUpdate(data: ApplicationCreate) {
     if (!id) return;
-    const result = await dispatch(
-      updateApplication({ id: Number(id), data }),
-    );
+    const result = await dispatch(updateApplication({ id: Number(id), data }));
     if (updateApplication.fulfilled.match(result)) {
       setEditing(false);
     }
