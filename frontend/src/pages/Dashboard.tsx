@@ -106,7 +106,7 @@ export default function Dashboard() {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+          <h1 data-testid="dashboard" className="text-2xl font-bold text-gray-900">Dashboard</h1>
           <p className="mt-1 text-sm text-gray-600">
             Overview of your job applications
           </p>
@@ -176,7 +176,7 @@ export default function Dashboard() {
 
       <div className="rounded-lg border border-gray-200 bg-white shadow-sm">
         <div className="border-b border-gray-200 px-6 py-4">
-          <h2 className="text-lg font-semibold text-gray-900">
+          <h2 data-testid="recent-apps-header" className="text-lg font-semibold text-gray-900">
             Recent Applications
           </h2>
         </div>
@@ -198,7 +198,7 @@ export default function Dashboard() {
         ) : (
           <ul className="divide-y divide-gray-200">
             {recentApps.map((app) => (
-              <li key={app.id}>
+              <li key={app.id} data-testid="app-item">
                 <Link
                   to={`/applications/${app.id}`}
                   className="flex items-center justify-between px-6 py-4 transition-colors hover:bg-gray-50"
@@ -227,6 +227,7 @@ export default function Dashboard() {
         {items.length > 5 && (
           <div className="border-t border-gray-200 px-6 py-3">
             <Link
+              data-testid="view-all-apps-link"
               to="/applications"
               className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
             >
@@ -239,7 +240,7 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Line Chart */}
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+            <h2 data-testid="over-time-line-chart" className="mb-4 text-lg font-semibold text-gray-900">
               Applications Over Time
             </h2>
             {lineChartData.length < 2 ? (
@@ -286,7 +287,7 @@ export default function Dashboard() {
 
           {/* Pie Chart */}
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">
+            <h2 data-testid="by-status-pie-chart" className="mb-4 text-lg font-semibold text-gray-900">
               Applications by Status
             </h2>
             {pieChartData.length === 0 ? (

@@ -19,7 +19,7 @@ export default function NewApplication() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">New Application</h1>
+        <h1 data-testid="new-app-title" className="text-2xl font-bold text-gray-900">New Application</h1>
         <p className="mt-1 text-sm text-gray-600">
           Track a new job application
         </p>
